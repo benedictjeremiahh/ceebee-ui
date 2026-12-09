@@ -1,0 +1,62 @@
+import { ComboChartDemo, ComboChartGapsDemo } from '../../../components/combo-chart-demo';
+import { PropsTable, Guidance } from '../../../components/props-table';
+
+# ComboChart <span className="docs__label">Composition</span>
+
+Read amounts and a rate over the same sequence: up to three bar series drawn side by side in each
+category, and one line across them. Unlike GroupedBarChart it adds a line; unlike a pair of charts
+it keeps both on one category axis, so a month's bars and its line point are read together.
+
+## Usage
+
+The line can share the bars' axis, or sit on its own right-hand axis with its own formatter when its
+unit differs, as the margin does here.
+
+<ComboChartDemo />
+
+## Unknown readings
+
+A `null` or missing reading is unknown, never zero. A bar is left out and the line breaks rather
+than dropping to the axis. The tooltip and the table name the reading as unknown.
+
+<ComboChartGapsDemo />
+
+## Interaction and accessibility
+
+Hover a category to read every series at full precision. The plot is an SVG drawn by Apache ECharts,
+loaded on demand when the chart mounts and never on the server. A table of every category and series
+is always present and visually hidden; forced colors displays it instead of the plot. Animation is off
+when reduced motion is requested or `motion={false}`. Each series has its own tone: bars take brand,
+success and info in turn, the line takes warning, and a tone you state is kept.
+
+<Guidance do="Compare amounts with a related rate or total across the same periods."
+  dont="Use a right-hand axis to make two unrelated lines look correlated, or draw more than three bar series." />
+
+## Props
+
+<PropsTable rows={[
+  { name: 'label', type: 'string', description: 'Accessible chart name, table caption and heading of the first column. Required.' },
+  { name: 'categories', type: '{ id, label }[]', description: 'The x axis, in order. Required.' },
+  { name: 'bars', type: 'ComboSeries[]', description: 'One to three { key, label, tone? } bar series. Required.' },
+  { name: 'line', type: 'ComboSeries', description: 'The { key, label, tone? } line series. Required.' },
+  { name: 'values', type: 'Record<categoryId, Record<seriesKey, number | null>>', description: 'A null or missing reading is unknown. Required.' },
+  { name: 'format', type: '(value: number) => string', description: 'Axis formatter. Required.' },
+  { name: 'formatExact', type: '(value: number) => string', default: 'format', description: 'Full precision tooltip and table.' },
+  { name: 'lineAxis', type: "'shared' | 'own'", default: 'shared', description: 'own puts the line on a right-hand axis.' },
+  { name: 'formatLine', type: '(value: number) => string', default: 'format', description: 'Axis formatter and exact reading of the line when it has its own axis.' },
+  { name: 'height', type: 'number', default: '240', description: 'Plot height in pixels.' },
+  { name: 'unknownLabel', type: 'string', default: 'Unknown', description: 'Unavailable reading.' },
+  { name: 'emptyLabel', type: 'string', default: 'No readings', description: 'Shown when there are no categories.' },
+  { name: 'tableLabel', type: 'string', default: 'label', description: 'Accessible table caption.' },
+  { name: 'motion', type: 'boolean', default: 'true', description: 'false turns the entry animation off.' },
+  { name: 'className', type: 'string', description: 'Root class.' },
+]} />
+
+`ComboChart.Skeleton` accepts `height` and an accessible `label`.
+
+## Tokens
+
+Series read `--cb-tone-brand`, `--cb-tone-success`, `--cb-tone-info`, `--cb-tone-warning`,
+`--cb-tone-danger` and `--cb-tone-neutral` as stated or defaulted; axis and grid text read
+`--cb-fg-muted`, `--cb-border` and `--cb-surface`. They are resolved at runtime from the host element
+and re-read when the theme or Skin changes.

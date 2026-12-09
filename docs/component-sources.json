@@ -2021,6 +2021,28 @@
         "echarts"
       ]
     },
+    "ComboChart": {
+      "strategy": "ceebee",
+      "source": [
+        "packages/ui/src/data/combo-chart/combo-chart.tsx",
+        "packages/ui/src/data/combo-chart/combo-chart.chart.ts",
+        "packages/ui/src/data/combo-chart/combo-chart.math.ts",
+        "packages/ui/src/data/combo-chart/combo-chart.skeleton.tsx",
+        "packages/ui/src/data/combo-chart/combo-chart.css"
+      ],
+      "demoPath": "docs/app/data-display/combo-chart",
+      "interactionContract": "read-only bars and one line on a shared category axis, with the line optionally on its own right-hand axis; hover reveals every series of a category at full precision, with no selection, pan or zoom. Unknown readings leave a gap in a bar or break the line and are never drawn as zero. The picture is an SVG drawn by the runtime, so the accessible rendering is a table of every category and series, always present and shown in place of the plot under forced colors.",
+      "runtime": {
+        "package": "echarts",
+        "version": "6.1.0",
+        "license": "Apache-2.0",
+        "loading": "dynamic import inside the mount effect, so it is never evaluated on the server and never downloaded by a consumer that shows no chart"
+      },
+      "substrate": [
+        "react",
+        "echarts"
+      ]
+    },
     "Sparkline": {
       "strategy": "ceebee",
       "source": [

@@ -132,6 +132,9 @@ export { WaterfallChart, WaterfallChartSkeleton } from './data/waterfall-chart/i
 export type { WaterfallChartProps, WaterfallChartSkeletonProps, WaterfallStep, WaterfallKind } from './data/waterfall-chart/index.js';
 export { HeatmapChart, HeatmapChartSkeleton } from './data/heatmap-chart/index.js';
 export type { HeatmapChartProps, HeatmapChartSkeletonProps, HeatmapCell } from './data/heatmap-chart/index.js';
+export { ComboChart, ComboChartSkeleton } from './data/combo-chart/index.js';
+export type { ComboChartProps, ComboChartSkeletonProps, ComboSeries } from './data/combo-chart/index.js';
+export type { ChartTone } from './data/chart-tones.js';
 export { Sparkline, BarMini } from './data/sparkline.js';
 export type { SparklineProps, BarMiniProps } from './data/sparkline.js';
 export type { CashFlowChartProps, CashFlowPeriod, CashFlowRow, CashFlowReading } from './data/cash-flow/index.js';
