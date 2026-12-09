@@ -120,15 +120,17 @@ function optionFor(shape: WaterfallShape) {
  * or the next mount receives that instance and the cleanup disposes it under it.
  */
 export async function mountWaterfall(host: HTMLElement, shape: WaterfallShape, wanted: () => boolean = () => true): Promise<MountedWaterfall | null> {
-  const [core, charts, components, renderers] = await Promise.all([
-    import('echarts/core'),
-    import('echarts/charts'),
-    import('echarts/components'),
-    import('echarts/renderers'),
+  /* Each module is destructured inside its own import so a bundler keeps only these parts: a namespace taken whole
+     from Promise.all keeps every chart and component ECharts has, several megabytes in a single-file page. */
+  const [{ init, use }, kinds, parts, { SVGRenderer }] = await Promise.all([
+    import('echarts/core').then(({ init, use }) => ({ init, use })),
+    import('echarts/charts').then(({ BarChart }) => [BarChart]),
+    import('echarts/components').then(({ GridComponent, TooltipComponent }) => [GridComponent, TooltipComponent]),
+    import('echarts/renderers').then(({ SVGRenderer }) => ({ SVGRenderer })),
   ]);
-  core.use([charts.BarChart, components.GridComponent, components.TooltipComponent, renderers.SVGRenderer]);
+  use([...kinds, ...parts, SVGRenderer]);
   if (!wanted()) return null;
-  const chart: EChartsType = core.init(host, undefined, { renderer: 'svg' });
+  const chart: EChartsType = init(host, undefined, { renderer: 'svg' });
   chart.setOption(optionFor(shape));
   const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => chart.resize());
   observer?.observe(host);
