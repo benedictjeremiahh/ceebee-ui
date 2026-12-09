@@ -107,6 +107,7 @@ export type {
   Baseline,
   ChartPalette,
   SeriesEmphasis,
+  SeriesFill,
   SeriesPoint,
   SeriesSpec,
   TimeSeriesChartProps,

@@ -1,6 +1,6 @@
 import type { ChartPoint } from '../chart-detail-position.js';
 import type { MouseEventParams, Time } from 'lightweight-charts';
-import { dayOf, niceRange, valueSpan, type SeriesPoint } from './time-series.math.js';
+import { AREA_FILL_ALPHA, dayOf, niceRange, valueSpan, withAlpha, type SeriesPoint } from './time-series.math.js';
 import type { Baseline, ChartPalette, SeriesSpec, ValueRange } from './time-series.types.js';
 
 /**
@@ -51,7 +51,7 @@ export async function mountTimeSeries(
   shape: ChartShape,
   palette: ChartPalette,
 ): Promise<MountedChart> {
-  const { BaselineSeries, ColorType, LineSeries, LineStyle, createChart, createSeriesMarkers } =
+  const { AreaSeries, BaselineSeries, ColorType, LineSeries, LineStyle, createChart, createSeriesMarkers } =
     await import('lightweight-charts');
 
   const chart = createChart(host, {
@@ -94,13 +94,17 @@ export async function mountTimeSeries(
           lineWidth: 2,
         }),
       ]
-    : shape.series.map((series) =>
-        chart.addSeries(LineSeries, {
+    : shape.series.map((series) => {
+        const lineWidth = series.emphasis === 'reference' ? (2 as const) : (3 as const);
+        const options = {
           ...common,
-          lineWidth: series.emphasis === 'reference' ? 2 : 3,
+          lineWidth,
           lineStyle: series.emphasis === 'reference' ? LineStyle.Dashed : LineStyle.Solid,
-        }),
-      );
+        };
+        /* An area series is the same line with a fill under it, so it is a different substrate series
+           but is read and coloured exactly like the others. */
+        return series.fill === 'area' ? chart.addSeries(AreaSeries, options) : chart.addSeries(LineSeries, options);
+      });
   /* The mark hangs on the last series, which is the primary one by convention — a reference line is
      drawn first. `at(-1)` can be undefined to the compiler, and there is genuinely nothing to mark on
      a chart with no series, so the marker plugin is created only when there is one to attach to. */
@@ -143,8 +147,22 @@ export async function mountTimeSeries(
         });
         return;
       }
+      const colour = next.series[index] ?? next.text;
+      if (shape.series[index]?.fill === 'area') {
+        /* The fill is the series' own colour at reduced alpha, fading out downwards; a colour that cannot
+           be read as a number draws the line with no fill rather than a made-up one. */
+        const top = withAlpha(colour, AREA_FILL_ALPHA);
+        const bottom = withAlpha(colour, 0);
+        series.applyOptions({
+          lineColor: colour,
+          topColor: top ?? bottom ?? colour,
+          bottomColor: bottom ?? colour,
+          crosshairMarkerBorderColor: next.background,
+        });
+        return;
+      }
       series.applyOptions({
-        color: next.series[index] ?? next.text,
+        color: colour,
         crosshairMarkerBorderColor: next.background,
       });
     });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alignRows, asDay, dayOf, nearestDay, niceRange, readableDay, round1, seriesPoints, seriesSpan, valueOn, valueSpan } from './time-series.math';
+import { alignRows, asDay, dayOf, nearestDay, niceRange, readableDay, round1, seriesPoints, seriesSpan, valueOn, valueSpan, withAlpha } from './time-series.math';
 
 const planned = [
   { day: '2026-09-01', value: 10 },
@@ -217,5 +217,24 @@ describe('valueSpan', () => {
   it('is null when nothing was reported — an empty chart has no range to round', () => {
     expect(valueSpan([])).toBeNull();
     expect(valueSpan([{ points: [] }])).toBeNull();
+  });
+});
+
+describe('withAlpha', () => {
+  it('reduces the alpha of a resolved colour', () => {
+    expect(withAlpha('rgb(10, 20, 30)', 0.25)).toBe('rgba(10, 20, 30, 0.25)');
+    expect(withAlpha('#0a141e', 0.5)).toBe('rgba(10, 20, 30, 0.5)');
+  });
+
+  it('multiplies an alpha the colour already has', () => {
+    expect(withAlpha('rgba(10, 20, 30, 0.5)', 0.5)).toBe('rgba(10, 20, 30, 0.25)');
+  });
+
+  it('can be fully transparent, which is how the fill fades out', () => {
+    expect(withAlpha('rgb(10, 20, 30)', 0)).toBe('rgba(10, 20, 30, 0)');
+  });
+
+  it('is null for a colour it cannot read, so no fill is invented', () => {
+    expect(withAlpha('var(--cb-tone-brand)', 0.3)).toBeNull();
   });
 });

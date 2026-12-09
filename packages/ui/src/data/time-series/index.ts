@@ -4,6 +4,7 @@ export type {
   Baseline,
   ChartPalette,
   SeriesEmphasis,
+  SeriesFill,
   SeriesSpec,
   TimeSeriesChartProps,
   TimeSeriesChartSkeletonProps,

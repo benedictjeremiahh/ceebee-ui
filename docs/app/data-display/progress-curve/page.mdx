@@ -97,6 +97,11 @@ matching color and dashed/solid line samples. `legendLabel` names this list for 
 legend. Baseline charts label only their first series; empty, loading and forced-colors renderings do
 not add a legend.
 
+A series may set `SeriesSpec.fill` to `area` (default `none`) to fill under its line. The fill is the
+series' own Token colour at reduced alpha, computed at runtime and fading out towards the axis, so it
+follows the theme and Skin with no separate colour. The table and the line are unchanged, and a
+baseline chart, which already shades above and below its base, ignores the option.
+
 That split happened when the second dated chart arrived
 ([BalanceCurve](/data-display/balance-curve)). The shared half is ~200 lines of canvas and Token
 handling in which three defects had already been found — a theme applied during the substrate's async

@@ -10,6 +10,7 @@ const chartState = vi.hoisted(() => {
 });
 
 vi.mock('lightweight-charts', () => ({
+  AreaSeries: {},
   BaselineSeries: {},
   ColorType: { Solid: 'solid' },
   LineSeries: {},

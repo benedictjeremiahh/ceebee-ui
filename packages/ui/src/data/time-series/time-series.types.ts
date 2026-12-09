@@ -17,6 +17,8 @@ export interface ChartPalette {
 /** How thick, and solid or dashed. A plan reads as a reference; delivery reads as the fact. */
 export type SeriesEmphasis = 'reference' | 'primary';
 
+export type SeriesFill = 'none' | 'area';
+
 export interface SeriesSpec {
   /** Stable key, used in the accessible table and to look a value up. */
   key: string;
@@ -24,6 +26,8 @@ export interface SeriesSpec {
   label: string;
   points: SeriesPoint[];
   emphasis?: SeriesEmphasis;
+  /** `area` fills under the line with a translucent form of the series' own colour. Defaults to `none`. Ignored on a baseline chart. */
+  fill?: SeriesFill;
   /** Whether the last reading carries into later dates; defaults to true for balance-like series. */
   extendLastValue?: boolean;
   /** The Token this series takes its colour from, e.g. `--cb-tone-brand`. */

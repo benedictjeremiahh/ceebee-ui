@@ -1,3 +1,4 @@
+import { parseColour } from '../heatmap-chart/heatmap-chart.math.js';
 /**
  * What a dated series means, with no chart and no DOM in sight.
  *
@@ -194,4 +195,19 @@ export function niceRange(
   const steps = [1, 2, 5, 10].map((multiple) => multiple * magnitude);
   const step = steps.find((candidate) => candidate >= rough) ?? magnitude * 10;
   return { min: Math.floor(min / step) * step, max: Math.ceil(max / step) * step, step };
+}
+
+/** The strength of the fill under an area series, as an alpha on the series' own colour. */
+export const AREA_FILL_ALPHA = 0.28;
+
+/**
+ * A colour at a given alpha, as an `rgba()` string, computed from the resolved Token colour rather
+ * than written down. Null when the colour is in a form that cannot be read; the caller then draws no
+ * fill instead of inventing one.
+ */
+export function withAlpha(colour: string, alpha: number): string | null {
+  const parsed = parseColour(colour);
+  if (!parsed) return null;
+  const clamped = Math.min(1, Math.max(0, alpha));
+  return `rgba(${Math.round(parsed.r)}, ${Math.round(parsed.g)}, ${Math.round(parsed.b)}, ${Number((parsed.a * clamped).toFixed(3))})`;
 }

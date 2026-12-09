@@ -1913,7 +1913,7 @@
         "packages/ui/src/data/time-series/time-series.css"
       ],
       "demoPath": "docs/app/data-display/progress-curve",
-      "interactionContract": "read-only dated plot with a crosshair on hover; no pan, no zoom, no selection, no dismissal. The picture is a canvas, so the accessible rendering is a table of the same readings, always present and shown in place of the canvas under forced colors. It is the primitive the dated Compositions are built from and carries no domain meaning.",
+      "interactionContract": "read-only dated plot with a crosshair on hover; no pan, no zoom, no selection, no dismissal. The picture is a canvas, so the accessible rendering is a table of the same readings, always present and shown in place of the canvas under forced colors. A series may opt into a translucent area fill in its own Token colour; the interaction and the table are unchanged. It is the primitive the dated Compositions are built from and carries no domain meaning.",
       "runtime": {
         "package": "lightweight-charts",
         "version": "5.2.1",
