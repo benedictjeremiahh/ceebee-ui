@@ -73,7 +73,7 @@ off.
 Copyright 2017-2026 The Apache Software Foundation
 
 `WaterfallChart` and `HeatmapChart` in `@ceebee/ui/client` draw their SVG with `echarts` 6.1.0, a
-dependency loaded on demand, registering only the bar or heatmap chart, grid, tooltip and SVG
+dependency loaded on demand, registering only the bar or custom chart, grid, tooltip and SVG
 renderer modules. ECharts is licensed
 under the **Apache License, Version 2.0**; its licence and NOTICE are in the package at
 `node_modules/echarts/LICENSE` and `node_modules/echarts/NOTICE`.

@@ -7,7 +7,8 @@ import { mixColours, type HeatmapAxisItem, type HeatmapGridCell, type Rgba } fro
  * Everything here is imperative and unobservable from a rendered component: the picture is an SVG
  * the substrate owns. What can be wrong lives in `heatmap-chart.math.ts`; this file only hands the
  * substrate colours and positions that were already decided. The colour scale is interpolated here
- * from Token colours, so the VisualMap component is not used and nothing is hard-coded.
+ * from Token colours, and each cell is a rectangle of a custom series, so ECharts' VisualMap is not
+ * needed and nothing is hard-coded.
  */
 
 export interface HeatmapPalette {
@@ -48,14 +49,36 @@ function tooltipHtml(cell: HeatmapGridCell | undefined, shape: HeatmapShape): st
   return `<strong>${escapeHtml(row)}</strong><br/>${escapeHtml(column)}: ${escapeHtml(reading)}`;
 }
 
-function itemFor(cell: HeatmapGridCell, palette: HeatmapPalette) {
-  const base = { borderColor: palette.grid, borderWidth: 1 };
-  const style = cell.state === 'value' && cell.position !== null
-    ? { ...base, color: mixColours(palette.low, palette.high, cell.position) }
-    : cell.state === 'unknown'
-      ? { ...base, color: palette.grid, borderType: 'dashed' as const }
-      : { ...base, color: 'transparent', borderType: 'dashed' as const };
-  return { value: [cell.columnIndex, cell.rowIndex, cell.value ?? 0], itemStyle: style };
+function styleFor(cell: HeatmapGridCell | undefined, palette: HeatmapPalette) {
+  const base = { stroke: palette.grid, lineWidth: 1 };
+  if (cell?.state === 'value' && cell.position !== null) return { ...base, fill: mixColours(palette.low, palette.high, cell.position) };
+  if (cell?.state === 'unknown') return { ...base, fill: palette.grid, lineDash: [3, 3] };
+  return { ...base, fill: 'transparent', lineDash: [3, 3] };
+}
+
+interface CellApi {
+  value(dimension: number): unknown;
+  coord(point: number[]): number[];
+  size?: (point: number[]) => number[] | number;
+}
+
+/**
+ * One rectangle per cell, coloured here. ECharts' own heatmap series refuses to draw without its
+ * VisualMap component, which would take the colours away from the Tokens, so cells are a custom series.
+ */
+function cellShape(shape: HeatmapShape) {
+  return (params: { dataIndex: number }, api: CellApi) => {
+    const x = Number(api.value(0));
+    const y = Number(api.value(1));
+    const [cx = 0, cy = 0] = api.coord([x, y]);
+    const size = api.size?.([1, 1]);
+    const [width = 0, height = 0] = Array.isArray(size) ? size : [size ?? 0, size ?? 0];
+    return {
+      type: 'rect' as const,
+      shape: { x: cx - width / 2 + 1, y: cy - height / 2 + 1, width: Math.max(0, width - 2), height: Math.max(0, height - 2) },
+      style: styleFor(shape.cells[params.dataIndex], shape.palette),
+    };
+  };
 }
 
 function optionFor(shape: HeatmapShape) {
@@ -93,10 +116,10 @@ function optionFor(shape: HeatmapShape) {
       axisLabel: { color: palette.text, interval: 0 },
     },
     series: [{
-      type: 'heatmap' as const,
-      data: shape.cells.map((cell) => itemFor(cell, palette)),
-      label: { show: false },
-      emphasis: { itemStyle: { borderColor: palette.text, borderWidth: 1 } },
+      type: 'custom' as const,
+      renderItem: cellShape(shape),
+      encode: { x: 0, y: 1, tooltip: 2 },
+      data: shape.cells.map((cell) => [cell.columnIndex, cell.rowIndex, cell.value ?? 0]),
     }],
   };
 }
@@ -104,7 +127,7 @@ function optionFor(shape: HeatmapShape) {
 /**
  * Loads ECharts and draws into `host`. The import is dynamic: the module touches the DOM, so a server
  * render must never evaluate it, and a consumer who never shows this chart should not download it.
- * Only the heatmap chart, grid, tooltip and SVG renderer are registered.
+ * Only the custom chart, grid, tooltip and SVG renderer are registered.
  */
 export async function mountHeatmap(host: HTMLElement, shape: HeatmapShape): Promise<MountedHeatmap> {
   const [core, charts, components, renderers] = await Promise.all([
@@ -113,7 +136,7 @@ export async function mountHeatmap(host: HTMLElement, shape: HeatmapShape): Prom
     import('echarts/components'),
     import('echarts/renderers'),
   ]);
-  core.use([charts.HeatmapChart, components.GridComponent, components.TooltipComponent, renderers.SVGRenderer]);
+  core.use([charts.CustomChart, components.GridComponent, components.TooltipComponent, renderers.SVGRenderer]);
   const chart: EChartsType = core.init(host, undefined, { renderer: 'svg' });
   chart.setOption(optionFor(shape));
   const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => chart.resize());
