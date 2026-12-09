@@ -1,0 +1,56 @@
+import { WaterfallChartDemo, WaterfallChartUnknownDemo } from '../../../components/waterfall-chart-demo';
+import { PropsTable, Guidance } from '../../../components/props-table';
+
+# WaterfallChart <span className="docs__label">Composition</span>
+
+Show how a starting figure becomes a result through a sequence of increases and decreases. Unlike
+GroupedBarChart it compares nothing side by side: each bar starts where the previous one ended, and a
+step marked `total` is drawn from zero.
+
+## Usage
+
+<WaterfallChartDemo />
+
+## Unknown changes
+
+A `null` change is unknown, never zero. Its bar is not drawn, and every later change stays unknown
+until the next stated total, because the running total cannot be known in between.
+
+<WaterfallChartUnknownDemo />
+
+## Interaction and accessibility
+
+Hover the plot to read a step at full precision. The plot is an SVG drawn by Apache ECharts, loaded
+on demand when the chart mounts and never on the server. A table of every step with its kind, change
+and running total is always present and visually hidden; forced colors displays it instead of the plot.
+Animation is off when reduced motion is requested or `motion={false}`. Running totals may be negative;
+bars then cross zero.
+
+<Guidance do="Explain how a total changed, with a few labelled steps and a stated result."
+  dont="Compare unrelated categories, or show a trend over dated readings." />
+
+## Props
+
+<PropsTable rows={[
+  { name: 'label', type: 'string', description: 'Accessible chart name and table caption. Required.' },
+  { name: 'steps', type: 'WaterfallStep[]', description: 'Ordered { id, label, value, kind? } steps. kind is delta (default, a signed change) or total (drawn from zero, resets the running total). A null value is unknown.' },
+  { name: 'format', type: '(value: number) => string', description: 'Axis formatter. Required.' },
+  { name: 'formatExact', type: '(value: number) => string', default: 'format', description: 'Full precision tooltip and table.' },
+  { name: 'height', type: 'number', default: '240', description: 'Plot height in pixels.' },
+  { name: 'increaseLabel', type: 'string', default: 'Increase', description: 'Legend and table word.' },
+  { name: 'decreaseLabel', type: 'string', default: 'Decrease', description: 'Legend and table word.' },
+  { name: 'totalLabel', type: 'string', default: 'Total', description: 'Legend and table word.' },
+  { name: 'unknownLabel', type: 'string', default: 'Unknown', description: 'Unavailable reading.' },
+  { name: 'emptyLabel', type: 'string', default: 'No steps', description: 'Shown when there are no steps.' },
+  { name: 'tableLabel', type: 'string', default: 'label', description: 'Accessible table caption.' },
+  { name: 'motion', type: 'boolean', default: 'true', description: 'false turns the entry animation off.' },
+  { name: 'className', type: 'string', description: 'Root class.' },
+]} />
+
+`WaterfallChart.Skeleton` accepts `height` and an accessible `label`.
+
+## Tokens
+
+Increase reads `--cb-tone-success`, decrease `--cb-tone-danger`, total `--cb-tone-brand`; axis and
+grid text read `--cb-fg-muted`, `--cb-border` and `--cb-surface`. They are resolved at runtime from
+the host element and re-read when the theme or Skin changes.
