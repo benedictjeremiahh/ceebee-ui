@@ -134,6 +134,8 @@ export { HeatmapChart, HeatmapChartSkeleton } from './data/heatmap-chart/index.j
 export type { HeatmapChartProps, HeatmapChartSkeletonProps, HeatmapCell } from './data/heatmap-chart/index.js';
 export { ComboChart, ComboChartSkeleton } from './data/combo-chart/index.js';
 export type { ComboChartProps, ComboChartSkeletonProps, ComboSeries } from './data/combo-chart/index.js';
+export { StackedBarChart, StackedBarChartSkeleton } from './data/stacked-bar-chart/index.js';
+export type { StackedBarChartProps, StackedBarChartSkeletonProps, StackedBarSeries } from './data/stacked-bar-chart/index.js';
 export type { ChartTone } from './data/chart-tones.js';
 export { Sparkline, BarMini } from './data/sparkline.js';
 export type { SparklineProps, BarMiniProps } from './data/sparkline.js';

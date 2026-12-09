@@ -1,0 +1,69 @@
+import { StackedBarChartDemo, StackedBarChartHorizontalDemo, StackedBarChartGapsDemo } from '../../../components/stacked-bar-chart-demo';
+import { PropsTable, Guidance } from '../../../components/props-table';
+
+# StackedBarChart <span className="docs__label">Composition</span>
+
+Show how each category is made of parts, and how the categories compare as wholes. Unlike
+GroupedBarChart the parts are stacked into one bar, so the total is the thing compared; unlike a
+donut it can compare many wholes at once.
+
+## Usage
+
+Two to six parts stack in the order given. The total is printed at the end of each stack.
+
+<StackedBarChartDemo />
+
+## Horizontal
+
+Horizontal bars give long category labels room to read.
+
+<StackedBarChartHorizontalDemo />
+
+## Unknown and negative parts
+
+A `null` part is unknown, never zero. It leaves a gap in the stack, and its category's total is stated
+as unknown rather than as the sum of what is known. A negative part cannot be a slice of a whole, so it
+is not stacked: a note says so, its stack carries no total label, and the table still shows it.
+
+<StackedBarChartGapsDemo />
+
+## Interaction and accessibility
+
+Hover a stack to read every part and the total at full precision. The plot is an SVG drawn by Apache
+ECharts, loaded on demand when the chart mounts and never on the server. A table of every category,
+part and total is always present and visually hidden; forced colors displays it instead of the plot.
+Animation is off when reduced motion is requested or `motion={false}`. Parts take brand, success,
+info, warning, danger and neutral in turn, and a tone you state is kept.
+
+<Guidance do="Compare totals while showing what they are made of, with a few parts that are all non-negative."
+  dont="Stack values that can be negative, or use more than six parts." />
+
+## Props
+
+<PropsTable rows={[
+  { name: 'label', type: 'string', description: 'Accessible chart name, table caption and heading of the first column. Required.' },
+  { name: 'categories', type: '{ id, label }[]', description: 'One stack each, in order. Required.' },
+  { name: 'series', type: 'StackedBarSeries[]', description: 'Two to six { key, label, tone? } parts, stacked in order. Required.' },
+  { name: 'values', type: 'Record<categoryId, Record<seriesKey, number | null>>', description: 'A null or missing reading is unknown. A negative reading is not stacked. Required.' },
+  { name: 'format', type: '(value: number) => string', description: 'Axis formatter. Required.' },
+  { name: 'formatExact', type: '(value: number) => string', default: 'format', description: 'Full precision tooltip, total and table.' },
+  { name: 'orientation', type: "'vertical' | 'horizontal'", default: 'vertical', description: 'Horizontal suits long category labels.' },
+  { name: 'showTotal', type: 'boolean', default: 'true', description: 'Print the total at the end of each stack.' },
+  { name: 'height', type: 'number', default: '240', description: 'Plot height in pixels.' },
+  { name: 'unknownLabel', type: 'string', default: 'Unknown', description: 'Unavailable reading.' },
+  { name: 'emptyLabel', type: 'string', default: 'No readings', description: 'Shown when there are no categories.' },
+  { name: 'tableLabel', type: 'string', default: 'label', description: 'Accessible table caption.' },
+  { name: 'totalLabel', type: 'string', default: 'Total', description: 'Heading of the total column and the tooltip total.' },
+  { name: 'negativeLabel', type: 'string', default: 'Negative values are shown in the table only', description: 'Visible note while any part is negative.' },
+  { name: 'motion', type: 'boolean', default: 'true', description: 'false turns the entry animation off.' },
+  { name: 'className', type: 'string', description: 'Root class.' },
+]} />
+
+`StackedBarChart.Skeleton` accepts `height` and an accessible `label`.
+
+## Tokens
+
+Parts read `--cb-tone-brand`, `--cb-tone-success`, `--cb-tone-info`, `--cb-tone-warning`,
+`--cb-tone-danger` and `--cb-tone-neutral` as stated or defaulted; axis and grid text read
+`--cb-fg-muted`, `--cb-border` and `--cb-surface`. They are resolved at runtime from the host element
+and re-read when the theme or Skin changes.

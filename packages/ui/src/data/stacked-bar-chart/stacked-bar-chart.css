@@ -1,0 +1,23 @@
+.cb-stacked { margin: 0; display: flex; flex-direction: column; gap: var(--cb-space-3); min-inline-size: 0; font-family: var(--cb-font-sans); font-size: var(--cb-text-xs); font-variant-numeric: tabular-nums; color: var(--cb-fg); }
+.cb-stacked__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--cb-space-2) var(--cb-space-3); color: var(--cb-fg-muted); }
+.cb-stacked__legend li { display: inline-flex; align-items: center; gap: var(--cb-space-1); }
+.cb-stacked__legend li::before { content: ''; inline-size: var(--cb-space-2); block-size: var(--cb-space-2); background: var(--cb-stacked-tone); border-radius: var(--cb-radius-sm); }
+.cb-stacked [data-tone="brand"] { --cb-stacked-tone: var(--cb-tone-brand); }
+.cb-stacked [data-tone="success"] { --cb-stacked-tone: var(--cb-tone-success); }
+.cb-stacked [data-tone="info"] { --cb-stacked-tone: var(--cb-tone-info); }
+.cb-stacked [data-tone="warning"] { --cb-stacked-tone: var(--cb-tone-warning); }
+.cb-stacked [data-tone="danger"] { --cb-stacked-tone: var(--cb-tone-danger); }
+.cb-stacked [data-tone="neutral"] { --cb-stacked-tone: var(--cb-tone-neutral); }
+.cb-stacked__plot { inline-size: 100%; min-inline-size: 0; border-radius: var(--cb-radius-md); }
+.cb-stacked__plot:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus); outline-offset: var(--cb-focus-offset-inset); }
+.cb-stacked__rows { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cb-stacked__note { margin: 0; color: var(--cb-fg-muted); }
+.cb-stacked__empty { color: var(--cb-fg-muted); }
+.cb-stacked--skeleton .cb-stacked__legend > span { inline-size: 60%; block-size: var(--cb-space-4); }
+.cb-stacked__skeleton-fill { display: block; background: var(--cb-bg-subtle); border-radius: var(--cb-radius-sm); }
+@media (forced-colors: active) {
+  .cb-stacked__plot, .cb-stacked__legend { display: none; }
+  .cb-stacked__rows { position: static; inline-size: 100%; block-size: auto; overflow: auto; clip-path: none; white-space: normal; }
+  .cb-stacked__rows table { border-collapse: collapse; inline-size: 100%; }
+  .cb-stacked__rows th, .cb-stacked__rows td { border: var(--cb-border-width) solid; padding: var(--cb-space-2); }
+}

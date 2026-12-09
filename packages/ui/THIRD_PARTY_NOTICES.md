@@ -72,7 +72,7 @@ off.
 
 Copyright 2017-2026 The Apache Software Foundation
 
-`WaterfallChart`, `HeatmapChart` and `ComboChart` in `@ceebee/ui/client` draw their SVG with `echarts`
+`WaterfallChart`, `HeatmapChart`, `ComboChart` and `StackedBarChart` in `@ceebee/ui/client` draw their SVG with `echarts`
 6.1.0, a dependency loaded on demand, registering only the bar, line or custom chart, grid, tooltip and
 SVG renderer modules. ECharts is licensed
 under the **Apache License, Version 2.0**; its licence and NOTICE are in the package at

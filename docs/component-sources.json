@@ -2043,6 +2043,28 @@
         "echarts"
       ]
     },
+    "StackedBarChart": {
+      "strategy": "ceebee",
+      "source": [
+        "packages/ui/src/data/stacked-bar-chart/stacked-bar-chart.tsx",
+        "packages/ui/src/data/stacked-bar-chart/stacked-bar-chart.chart.ts",
+        "packages/ui/src/data/stacked-bar-chart/stacked-bar-chart.math.ts",
+        "packages/ui/src/data/stacked-bar-chart/stacked-bar-chart.skeleton.tsx",
+        "packages/ui/src/data/stacked-bar-chart/stacked-bar-chart.css"
+      ],
+      "demoPath": "docs/app/data-display/stacked-bar-chart",
+      "interactionContract": "read-only parts of a whole stacked per category, vertical or horizontal, with an optional total at the end of each stack; hover reveals every part and the total at full precision, with no selection, pan or zoom. Unknown parts are gaps and make their total unknown; negative parts are not stacked and are named in a visible note. The picture is an SVG drawn by the runtime, so the accessible rendering is a table of every category, part and total, always present and shown in place of the plot under forced colors.",
+      "runtime": {
+        "package": "echarts",
+        "version": "6.1.0",
+        "license": "Apache-2.0",
+        "loading": "dynamic import inside the mount effect, so it is never evaluated on the server and never downloaded by a consumer that shows no chart"
+      },
+      "substrate": [
+        "react",
+        "echarts"
+      ]
+    },
     "Sparkline": {
       "strategy": "ceebee",
       "source": [
