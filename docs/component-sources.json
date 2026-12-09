@@ -1977,6 +1977,28 @@
         "antd"
       ]
     },
+    "WaterfallChart": {
+      "strategy": "ceebee",
+      "source": [
+        "packages/ui/src/data/waterfall-chart/waterfall-chart.tsx",
+        "packages/ui/src/data/waterfall-chart/waterfall-chart.chart.ts",
+        "packages/ui/src/data/waterfall-chart/waterfall-chart.math.ts",
+        "packages/ui/src/data/waterfall-chart/waterfall-chart.skeleton.tsx",
+        "packages/ui/src/data/waterfall-chart/waterfall-chart.css"
+      ],
+      "demoPath": "docs/app/data-display/waterfall-chart",
+      "interactionContract": "read-only running total built from signed changes and stated totals; hover reveals a step at full precision, with no selection, pan or zoom. Unknown changes are never drawn as zero. The picture is an SVG drawn by the runtime, so the accessible rendering is a table of every step, always present and shown in place of the plot under forced colors.",
+      "runtime": {
+        "package": "echarts",
+        "version": "5.6.0",
+        "license": "Apache-2.0",
+        "loading": "dynamic import inside the mount effect, so it is never evaluated on the server and never downloaded by a consumer that shows no chart"
+      },
+      "substrate": [
+        "react",
+        "echarts"
+      ]
+    },
     "Sparkline": {
       "strategy": "ceebee",
       "source": [
