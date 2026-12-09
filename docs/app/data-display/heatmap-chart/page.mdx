@@ -1,0 +1,61 @@
+import { HeatmapChartDemo, HeatmapChartGapsDemo } from '../../../components/heatmap-chart-demo';
+import { PropsTable, Guidance } from '../../../components/props-table';
+
+# HeatmapChart <span className="docs__label">Composition</span>
+
+Show how a measure varies across two categories, such as hours per person per weekday. Each cell is
+coloured along a single scale from the surface colour to one tone, so darker means more. Rows and
+columns keep the order you pass them in.
+
+## Usage
+
+<HeatmapChartDemo />
+
+## Unknown and missing readings
+
+A `null` value is unknown and a row and column pairing with no cell has no reading. Neither is drawn
+as zero or as the low end of the scale: both are neutral dashed cells, and the table says "Unknown"
+only for the first.
+
+<HeatmapChartGapsDemo />
+
+## Interaction and accessibility
+
+Hover a cell to read it at full precision. The plot is an SVG drawn by Apache ECharts, loaded on
+demand when the chart mounts and never on the server. A table with one row per row and one column per
+column is always present and visually hidden; forced colors displays it instead of the plot.
+Animation is off when reduced motion is requested or `motion={false}`. The legend shows the smallest
+and largest known values.
+
+<Guidance do="Compare a measure across two categories where the overall pattern matters more than exact values."
+  dont="Show a trend over time for one series, or compare a few values where bars read faster." />
+
+## Props
+
+<PropsTable rows={[
+  { name: 'label', type: 'string', description: 'Accessible chart name and table caption. Required.' },
+  { name: 'rows', type: '{ id: string; label: string }[]', description: 'The y axis, top to bottom in this order. Required.' },
+  { name: 'columns', type: '{ id: string; label: string }[]', description: 'The x axis, left to right in this order. Required.' },
+  { name: 'cells', type: 'HeatmapCell[]', description: '{ row, column, value } where row and column are ids. A null value is unknown; a missing pairing has no reading.' },
+  { name: 'format', type: '(value: number) => string', description: 'Legend formatter. Required.' },
+  { name: 'formatExact', type: '(value: number) => string', default: 'format', description: 'Full precision tooltip and table.' },
+  { name: 'tone', type: "'brand' | 'success' | 'info' | 'warning' | 'danger'", default: 'brand', description: 'The tone the scale ends in.' },
+  { name: 'height', type: 'number', default: 'rows * 32 + 48', description: 'Plot height in pixels, at least 120.' },
+  { name: 'lowLabel', type: 'string', default: 'Low', description: 'Legend word for the low end.' },
+  { name: 'highLabel', type: 'string', default: 'High', description: 'Legend word for the high end.' },
+  { name: 'emptyCellLabel', type: 'string', default: 'No reading', description: 'Legend and table word for a cell with no reading.' },
+  { name: 'unknownLabel', type: 'string', default: 'Unknown', description: 'Tooltip and table word for a null value.' },
+  { name: 'emptyLabel', type: 'string', default: 'No readings', description: 'Shown when there are no rows or columns.' },
+  { name: 'tableLabel', type: 'string', default: 'label', description: 'Accessible table caption.' },
+  { name: 'rowHeaderLabel', type: 'string', default: 'label', description: 'Heading of the table corner cell.' },
+  { name: 'motion', type: 'boolean', default: 'true', description: 'false turns the entry animation off.' },
+  { name: 'className', type: 'string', description: 'Root class.' },
+]} />
+
+`HeatmapChart.Skeleton` accepts `height` and an accessible `label`.
+
+## Tokens
+
+The scale runs from `--cb-surface` to the chosen `--cb-tone-*`; axis text, grid and cell outlines read
+`--cb-fg-muted` and `--cb-border`. They are resolved at runtime from the host element and re-read when
+the theme or Skin changes. Colours between the two ends are interpolated from the resolved Tokens.

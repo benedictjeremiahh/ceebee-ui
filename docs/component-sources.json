@@ -1999,6 +1999,28 @@
         "echarts"
       ]
     },
+    "HeatmapChart": {
+      "strategy": "ceebee",
+      "source": [
+        "packages/ui/src/data/heatmap-chart/heatmap-chart.tsx",
+        "packages/ui/src/data/heatmap-chart/heatmap-chart.chart.ts",
+        "packages/ui/src/data/heatmap-chart/heatmap-chart.math.ts",
+        "packages/ui/src/data/heatmap-chart/heatmap-chart.skeleton.tsx",
+        "packages/ui/src/data/heatmap-chart/heatmap-chart.css"
+      ],
+      "demoPath": "docs/app/data-display/heatmap-chart",
+      "interactionContract": "read-only grid of readings coloured along a scale from the surface colour to one tone; hover reveals a cell at full precision, with no selection, pan or zoom. Unknown readings and missing cells are never drawn as zero. The picture is an SVG drawn by the runtime, so the accessible rendering is a table of every row and column, always present and shown in place of the plot under forced colors.",
+      "runtime": {
+        "package": "echarts",
+        "version": "6.1.0",
+        "license": "Apache-2.0",
+        "loading": "dynamic import inside the mount effect, so it is never evaluated on the server and never downloaded by a consumer that shows no chart"
+      },
+      "substrate": [
+        "react",
+        "echarts"
+      ]
+    },
     "Sparkline": {
       "strategy": "ceebee",
       "source": [
