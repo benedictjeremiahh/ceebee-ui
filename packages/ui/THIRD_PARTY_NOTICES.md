@@ -70,14 +70,14 @@ off.
 
 ## Apache ECharts
 
-Copyright 2017-2024 The Apache Software Foundation
+Copyright 2017-2026 The Apache Software Foundation
 
-`WaterfallChart` in `@ceebee/ui/client` draws its SVG with `echarts` 5.6.0, a dependency loaded on
+`WaterfallChart` in `@ceebee/ui/client` draws its SVG with `echarts` 6.1.0, a dependency loaded on
 demand, registering only the bar chart, grid, tooltip and SVG renderer modules. ECharts is licensed
 under the **Apache License, Version 2.0**; its licence and NOTICE are in the package at
 `node_modules/echarts/LICENSE` and `node_modules/echarts/NOTICE`.
 
-ECharts depends on `zrender` 5.6.1, its 2D rendering engine, which is licensed under the
+ECharts depends on `zrender` 6.1.0, its 2D rendering engine, which is licensed under the
 **BSD 3-Clause License** (Copyright (c) 2017, Baidu Inc.; a copy is in the package at
 `node_modules/zrender/LICENSE`).
 

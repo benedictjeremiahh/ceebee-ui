@@ -25,6 +25,10 @@ export interface WaterfallChartProps {
   unknownLabel?: string;
   emptyLabel?: string;
   tableLabel?: string;
+  /** Column headings of the table: the kind of each step, its change, and the running total after it. */
+  kindColumnLabel?: string;
+  changeColumnLabel?: string;
+  runningTotalLabel?: string;
   motion?: boolean;
   className?: string;
 }
@@ -57,7 +61,8 @@ function prefersReducedMotion(): boolean {
 function WaterfallChartRoot({
   label, steps, format, formatExact = format, height = 240,
   increaseLabel = 'Increase', decreaseLabel = 'Decrease', totalLabel = 'Total',
-  unknownLabel = 'Unknown', emptyLabel = 'No steps', tableLabel = label, motion = true, className,
+  unknownLabel = 'Unknown', emptyLabel = 'No steps', tableLabel = label,
+  kindColumnLabel = 'Type', changeColumnLabel = 'Change', runningTotalLabel = 'Running total', motion = true, className,
 }: WaterfallChartProps) {
   const host = useRef<HTMLDivElement>(null);
   const chart = useRef<MountedWaterfall | null>(null);
@@ -138,7 +143,7 @@ function WaterfallChartRoot({
     <div className="cb-waterfall__rows"><table>
       <caption>{tableLabel}</caption>
       <thead><tr>
-        <th scope="col">{label}</th><th scope="col">Type</th><th scope="col">Change</th><th scope="col">Running total</th>
+        <th scope="col">{label}</th><th scope="col">{kindColumnLabel}</th><th scope="col">{changeColumnLabel}</th><th scope="col">{runningTotalLabel}</th>
       </tr></thead>
       <tbody>{bars.map((bar) => <tr key={bar.id}>
         <th scope="row">{bar.label}</th>

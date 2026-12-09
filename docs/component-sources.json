@@ -1990,7 +1990,7 @@
       "interactionContract": "read-only running total built from signed changes and stated totals; hover reveals a step at full precision, with no selection, pan or zoom. Unknown changes are never drawn as zero. The picture is an SVG drawn by the runtime, so the accessible rendering is a table of every step, always present and shown in place of the plot under forced colors.",
       "runtime": {
         "package": "echarts",
-        "version": "5.6.0",
+        "version": "6.1.0",
         "license": "Apache-2.0",
         "loading": "dynamic import inside the mount effect, so it is never evaluated on the server and never downloaded by a consumer that shows no chart"
       },

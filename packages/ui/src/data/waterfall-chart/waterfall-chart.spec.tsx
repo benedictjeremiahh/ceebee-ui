@@ -26,6 +26,11 @@ describe('WaterfallChart', () => {
     expect(screen.getByRole('img', { name: 'Profit bridge' })).toBeInTheDocument();
   });
 
+  it('names the table columns in the consumer\'s words', () => {
+    render(<WaterfallChart label="Laba" steps={steps} format={String} kindColumnLabel="Jenis" changeColumnLabel="Perubahan" runningTotalLabel="Saldo berjalan" />);
+    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Laba', 'Jenis', 'Perubahan', 'Saldo berjalan']);
+  });
+
   it('lists the legend words, which can be renamed', () => {
     render(<WaterfallChart label="Bridge" steps={steps} format={String} increaseLabel="Gain" decreaseLabel="Loss" totalLabel="Subtotal" />);
     const legend = screen.getByRole('list', { name: 'Bridge' });
