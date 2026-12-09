@@ -101,7 +101,8 @@ function StackedBarChartRoot({
     if (!palette) return;
     let cancelled = false;
     let mounted: MountedStacked | null = null;
-    void mountStacked(element, shapeFor(palette)).then((created) => {
+    void mountStacked(element, shapeFor(palette), () => !cancelled).then((created) => {
+      if (!created) return;
       if (cancelled) {
         created.destroy();
         return;

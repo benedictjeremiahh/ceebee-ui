@@ -121,7 +121,12 @@ function optionFor(shape: StackedShape) {
  * render must never evaluate it, and a consumer who never shows this chart should not download it.
  * Only the bar chart, grid, tooltip and SVG renderer are registered.
  */
-export async function mountStacked(host: HTMLElement, shape: StackedShape): Promise<MountedStacked> {
+/**
+ * `wanted` is asked once the modules have loaded and before the chart is created: an effect that was cleaned up
+ * while they loaded (React runs effects twice in development) must not create an instance on the shared host,
+ * or the next mount receives that instance and the cleanup disposes it under it.
+ */
+export async function mountStacked(host: HTMLElement, shape: StackedShape, wanted: () => boolean = () => true): Promise<MountedStacked | null> {
   const [core, charts, components, renderers] = await Promise.all([
     import('echarts/core'),
     import('echarts/charts'),
@@ -129,6 +134,7 @@ export async function mountStacked(host: HTMLElement, shape: StackedShape): Prom
     import('echarts/renderers'),
   ]);
   core.use([charts.BarChart, components.GridComponent, components.TooltipComponent, renderers.SVGRenderer]);
+  if (!wanted()) return null;
   const chart: EChartsType = core.init(host, undefined, { renderer: 'svg' });
   chart.setOption(optionFor(shape));
   const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => chart.resize());

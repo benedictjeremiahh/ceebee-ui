@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { barExtent, comboRows, lineExtent, sharedExtent } from './combo-chart.math.js';
+import { barExtent, comboRows, leftStartsAtZero, lineExtent, sharedExtent } from './combo-chart.math.js';
 
 const categories = [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }, { id: 'c', label: 'C' }];
 const values = {
@@ -53,5 +53,18 @@ describe('extents', () => {
   it('falls back to whichever half is known', () => {
     expect(sharedExtent(comboRows(categories, ['sales'], 'margin', { a: { margin: 3 } }))).toEqual({ min: 3, max: 3 });
     expect(sharedExtent(comboRows(categories, ['sales'], 'margin', { a: { sales: 3 } }))).toEqual({ min: 0, max: 3 });
+  });
+});
+
+describe('leftStartsAtZero', () => {
+  // Positive bars with a line that dips below zero: in, out, and the net between them.
+  const rows = comboRows(categories, ['sales'], 'margin', { a: { sales: 5, margin: -2 }, b: { sales: 4, margin: 3 } });
+
+  it('lets a negative line lower a shared axis, so its points stay on the plot', () => {
+    expect(leftStartsAtZero(rows, false)).toBe(false);
+  });
+
+  it('keeps the bar axis at zero when the line has its own axis', () => {
+    expect(leftStartsAtZero(rows, true)).toBe(true);
   });
 });

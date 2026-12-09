@@ -1,7 +1,7 @@
 import type { EChartsType } from 'echarts/core';
 import type { ChartTone, TonePalette } from '../chart-tones.js';
 import { escapeHtml } from '../waterfall-chart/waterfall-chart.chart.js';
-import { barExtent, lineExtent, type ComboRow } from './combo-chart.math.js';
+import { leftStartsAtZero, lineExtent, type ComboRow } from './combo-chart.math.js';
 
 /**
  * The ECharts half of ComboChart, kept out of the component.
@@ -51,7 +51,6 @@ function tooltipHtml(row: ComboRow | undefined, shape: ComboShape): string {
 
 function optionFor(shape: ComboShape) {
   const { rows, palette } = shape;
-  const bars = barExtent(rows);
   const line = lineExtent(rows);
   const axisText = { color: palette.text, fontFamily: palette.font };
   const valueAxis = (formatter: (value: number) => string, extra: object) => ({
@@ -61,7 +60,7 @@ function optionFor(shape: ComboShape) {
   });
   /* Bars are read from zero, so a bar axis always includes it. A line on its own axis is not, so that
      axis is fitted to the line unless the line itself touches zero. */
-  const left = valueAxis(shape.format, { splitLine: { lineStyle: { color: palette.grid } }, ...(bars && bars.min >= 0 ? { min: 0 } : {}) });
+  const left = valueAxis(shape.format, { splitLine: { lineStyle: { color: palette.grid } }, ...(leftStartsAtZero(rows, shape.ownAxis) ? { min: 0 } : {}) });
   const right = valueAxis(shape.formatLine, { splitLine: { show: false }, scale: line !== null && line.min > 0 });
   return {
     animation: shape.animate,
@@ -116,7 +115,12 @@ function optionFor(shape: ComboShape) {
  * render must never evaluate it, and a consumer who never shows this chart should not download it.
  * Only the bar and line charts, grid, tooltip and SVG renderer are registered.
  */
-export async function mountCombo(host: HTMLElement, shape: ComboShape): Promise<MountedCombo> {
+/**
+ * `wanted` is asked once the modules have loaded and before the chart is created: an effect that was cleaned up
+ * while they loaded (React runs effects twice in development) must not create an instance on the shared host,
+ * or the next mount receives that instance and the cleanup disposes it under it.
+ */
+export async function mountCombo(host: HTMLElement, shape: ComboShape, wanted: () => boolean = () => true): Promise<MountedCombo | null> {
   const [core, charts, components, renderers] = await Promise.all([
     import('echarts/core'),
     import('echarts/charts'),
@@ -124,6 +128,7 @@ export async function mountCombo(host: HTMLElement, shape: ComboShape): Promise<
     import('echarts/renderers'),
   ]);
   core.use([charts.BarChart, charts.LineChart, components.GridComponent, components.TooltipComponent, renderers.SVGRenderer]);
+  if (!wanted()) return null;
   const chart: EChartsType = core.init(host, undefined, { renderer: 'svg' });
   chart.setOption(optionFor(shape));
   const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => chart.resize());

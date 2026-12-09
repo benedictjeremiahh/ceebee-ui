@@ -101,7 +101,8 @@ function WaterfallChartRoot({
     if (!palette) return;
     let cancelled = false;
     let mounted: MountedWaterfall | null = null;
-    void mountWaterfall(element, shapeFor(palette)).then((created) => {
+    void mountWaterfall(element, shapeFor(palette), () => !cancelled).then((created) => {
+      if (!created) return;
       if (cancelled) {
         created.destroy();
         return;

@@ -109,7 +109,8 @@ function ComboChartRoot({
     if (!palette) return;
     let cancelled = false;
     let mounted: MountedCombo | null = null;
-    void mountCombo(element, shapeFor(palette)).then((created) => {
+    void mountCombo(element, shapeFor(palette), () => !cancelled).then((created) => {
+      if (!created) return;
       if (cancelled) {
         created.destroy();
         return;

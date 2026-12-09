@@ -68,3 +68,13 @@ export function sharedExtent(rows: readonly ComboRow[]): ComboExtent | null {
   if (!line) return bars;
   return { min: Math.min(bars.min, line.min), max: Math.max(bars.max, line.max) };
 }
+
+/**
+ * Whether the left axis is pinned at zero. It carries the bars, and on a shared axis the line too, so
+ * it starts at zero only when nothing it carries goes below it: a negative line reading on a shared
+ * axis would otherwise be drawn under the plot and lost.
+ */
+export function leftStartsAtZero(rows: readonly ComboRow[], ownAxis: boolean): boolean {
+  const extent = ownAxis ? barExtent(rows) : sharedExtent(rows);
+  return extent !== null && extent.min >= 0;
+}

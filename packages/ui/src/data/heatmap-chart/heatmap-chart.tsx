@@ -109,7 +109,8 @@ function HeatmapChartRoot({
     if (!palette) return;
     let cancelled = false;
     let mounted: MountedHeatmap | null = null;
-    void mountHeatmap(element, shapeFor(palette)).then((created) => {
+    void mountHeatmap(element, shapeFor(palette), () => !cancelled).then((created) => {
+      if (!created) return;
       if (cancelled) {
         created.destroy();
         return;
