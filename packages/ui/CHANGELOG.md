@@ -1,5 +1,11 @@
 # @ceebee/ui
 
+## 2.13.1
+
+### Patch Changes
+
+- 46f1445: Mark the compound component wrappers in `@ceebee/ui/client` as side-effect free and move their `displayName` into the wrapping expression, so a bundler drops the antd components a page does not import instead of shipping them all.
+
 ## 2.13.0
 
 ### Minor Changes
