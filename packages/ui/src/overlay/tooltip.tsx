@@ -63,8 +63,7 @@ const TooltipRoot = forwardRef<ComponentRef<typeof AntTooltip>, TooltipProps>(fu
     classNames={contentClassNames} />;
 });
 
-TooltipRoot.displayName = 'Tooltip';
-
-export const Tooltip = Object.assign(TooltipRoot, {
+export const Tooltip = /* @__PURE__ */ Object.assign(TooltipRoot, {
+  displayName: 'Tooltip',
   _InternalPanelDoNotUseOrYouWillBeFired: AntTooltip._InternalPanelDoNotUseOrYouWillBeFired,
 });

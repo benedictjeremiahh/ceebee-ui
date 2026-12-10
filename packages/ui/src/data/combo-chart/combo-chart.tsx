@@ -164,4 +164,4 @@ function ComboChartRoot({
   </figure>;
 }
 
-export const ComboChart = Object.assign(ComboChartRoot, { Skeleton: ComboChartSkeleton });
+export const ComboChart = /* @__PURE__ */ Object.assign(ComboChartRoot, { Skeleton: ComboChartSkeleton });

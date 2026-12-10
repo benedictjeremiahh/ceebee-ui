@@ -58,4 +58,4 @@ const CollapseRoot = forwardRef<HTMLDivElement, CollapseProps>(function Collapse
 });
 
 /** Ant Collapse with Space activation on key release and unchanged upstream panel geometry. */
-export const Collapse: typeof AntCollapse = Object.assign(CollapseRoot, { Panel: AntCollapse.Panel });
+export const Collapse: typeof AntCollapse = /* @__PURE__ */ Object.assign(CollapseRoot, { Panel: AntCollapse.Panel });

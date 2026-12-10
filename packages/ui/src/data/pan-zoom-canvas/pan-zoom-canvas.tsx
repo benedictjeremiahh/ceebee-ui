@@ -215,5 +215,5 @@ function PanZoomCanvasRoot({
   );
 }
 
-export const PanZoomCanvas = Object.assign(PanZoomCanvasRoot, { Skeleton: PanZoomCanvasSkeleton });
+export const PanZoomCanvas = /* @__PURE__ */ Object.assign(PanZoomCanvasRoot, { Skeleton: PanZoomCanvasSkeleton });
 export type { PanZoomCanvasSkeletonProps };

@@ -353,5 +353,5 @@ function DiagramEditorRoot(props: DiagramEditorProps) {
   );
 }
 
-export const DiagramEditor = Object.assign(DiagramEditorRoot, { Skeleton: DiagramSkeleton });
+export const DiagramEditor = /* @__PURE__ */ Object.assign(DiagramEditorRoot, { Skeleton: DiagramSkeleton });
 export type { DiagramSkeletonProps };

@@ -30,6 +30,4 @@ const PaginationRoot: React.FC<PaginationProps> = ({ itemRender, ...props }) => 
   return <AntPagination {...props} itemRender={renderItem} />;
 };
 
-PaginationRoot.displayName = 'Pagination';
-
-export const Pagination = PaginationRoot;
+export const Pagination = /* @__PURE__ */ Object.assign(PaginationRoot, { displayName: 'Pagination' });

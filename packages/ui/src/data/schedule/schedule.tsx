@@ -279,4 +279,4 @@ function ScheduleRoot({
   );
 }
 
-export const Schedule = Object.assign(ScheduleRoot, { Skeleton: ScheduleSkeleton });
+export const Schedule = /* @__PURE__ */ Object.assign(ScheduleRoot, { Skeleton: ScheduleSkeleton });

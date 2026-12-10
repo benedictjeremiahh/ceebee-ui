@@ -33,6 +33,4 @@ const TabsRoot = React.forwardRef<React.ComponentRef<typeof AntTabs>, TabsProps>
   );
 });
 
-TabsRoot.displayName = 'Tabs';
-
-export const Tabs = Object.assign(TabsRoot, { TabPane: AntTabs.TabPane });
+export const Tabs = /* @__PURE__ */ Object.assign(TabsRoot, { displayName: 'Tabs', TabPane: AntTabs.TabPane });

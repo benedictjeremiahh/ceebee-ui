@@ -156,4 +156,4 @@ function StackedBarChartRoot({
   </figure>;
 }
 
-export const StackedBarChart = Object.assign(StackedBarChartRoot, { Skeleton: StackedBarChartSkeleton });
+export const StackedBarChart = /* @__PURE__ */ Object.assign(StackedBarChartRoot, { Skeleton: StackedBarChartSkeleton });

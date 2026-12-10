@@ -119,7 +119,7 @@ function ProgressCurveRoot({
 }
 
 /** The Composition and its Skeleton, so a loading page keeps the chart's geometry. */
-export const ProgressCurve = Object.assign(ProgressCurveRoot, { Skeleton: ProgressCurveSkeleton });
+export const ProgressCurve = /* @__PURE__ */ Object.assign(ProgressCurveRoot, { Skeleton: ProgressCurveSkeleton });
 
 const oneDecimal = (value: number): string => String(round1(value));
 

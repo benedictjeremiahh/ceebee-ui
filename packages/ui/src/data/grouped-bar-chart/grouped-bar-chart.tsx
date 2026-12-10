@@ -71,4 +71,4 @@ function GroupedBarChartRoot({ label, groups, series, format, formatExact = form
   </figure>;
 }
 
-export const GroupedBarChart = Object.assign(GroupedBarChartRoot, { Skeleton: GroupedBarChartSkeleton });
+export const GroupedBarChart = /* @__PURE__ */ Object.assign(GroupedBarChartRoot, { Skeleton: GroupedBarChartSkeleton });

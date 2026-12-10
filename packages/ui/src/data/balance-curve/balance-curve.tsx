@@ -84,4 +84,4 @@ function BalanceCurveRoot({
 }
 
 /** The Composition and its Skeleton, so a loading page keeps the chart's geometry. */
-export const BalanceCurve = Object.assign(BalanceCurveRoot, { Skeleton: BalanceCurveSkeleton });
+export const BalanceCurve = /* @__PURE__ */ Object.assign(BalanceCurveRoot, { Skeleton: BalanceCurveSkeleton });

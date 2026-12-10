@@ -135,5 +135,5 @@ function DiagramRoot({
   );
 }
 
-export const Diagram = Object.assign(DiagramRoot, { Skeleton: DiagramSkeleton });
+export const Diagram = /* @__PURE__ */ Object.assign(DiagramRoot, { Skeleton: DiagramSkeleton });
 export type { DiagramSkeletonProps };

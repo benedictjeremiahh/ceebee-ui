@@ -91,4 +91,4 @@ function InputNumberRoot<T extends string | number = string | number>({
   return <AntInputNumber<T> {...props} id={inputId} ref={ref} />;
 }
 
-export const InputNumber: typeof AntInputNumber = Object.assign(InputNumberRoot, AntInputNumber);
+export const InputNumber: typeof AntInputNumber = /* @__PURE__ */ Object.assign(InputNumberRoot, AntInputNumber);

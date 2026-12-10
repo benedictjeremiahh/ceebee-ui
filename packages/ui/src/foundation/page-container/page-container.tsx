@@ -27,5 +27,5 @@ function PageContainerRoot({ breadcrumb, title, subtitle, extra, tabs, children,
   );
 }
 
-export const PageContainer = Object.assign(PageContainerRoot, { Skeleton: PageContainerSkeleton });
+export const PageContainer = /* @__PURE__ */ Object.assign(PageContainerRoot, { Skeleton: PageContainerSkeleton });
 export type { PageContainerSkeletonProps };

@@ -17,6 +17,7 @@ jobs:
       - run: pnpm build
       - run: pnpm test
       - run: pnpm typecheck
+      - run: pnpm check:tree-shake
       - run: pnpm check:flutter-tokens
 
   flutter:

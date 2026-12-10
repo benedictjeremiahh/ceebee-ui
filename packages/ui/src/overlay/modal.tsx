@@ -170,4 +170,4 @@ function ModalRoot({
  * Ant Design's interaction contract with CeeBee-owned description, semantic
  * layer hooks, and focus restoration for conditionally mounted consumers.
  */
-export const Modal = Object.assign(ModalRoot, AntModal);
+export const Modal = /* @__PURE__ */ Object.assign(ModalRoot, AntModal);

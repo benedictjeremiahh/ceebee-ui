@@ -156,4 +156,4 @@ function WaterfallChartRoot({
   </figure>;
 }
 
-export const WaterfallChart = Object.assign(WaterfallChartRoot, { Skeleton: WaterfallChartSkeleton });
+export const WaterfallChart = /* @__PURE__ */ Object.assign(WaterfallChartRoot, { Skeleton: WaterfallChartSkeleton });

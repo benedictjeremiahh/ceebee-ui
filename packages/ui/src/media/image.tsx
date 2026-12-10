@@ -188,6 +188,6 @@ function PreviewGroupRoot({ classNames, preview, ...props }: ImagePreviewGroupPr
   );
 }
 
-const Image = Object.assign(ImageRoot, AntImage, { PreviewGroup: PreviewGroupRoot });
+const Image = /* @__PURE__ */ Object.assign(ImageRoot, AntImage, { PreviewGroup: PreviewGroupRoot });
 
 export { Image };

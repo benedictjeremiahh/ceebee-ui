@@ -171,4 +171,4 @@ function HeatmapChartRoot({
   </figure>;
 }
 
-export const HeatmapChart = Object.assign(HeatmapChartRoot, { Skeleton: HeatmapChartSkeleton });
+export const HeatmapChart = /* @__PURE__ */ Object.assign(HeatmapChartRoot, { Skeleton: HeatmapChartSkeleton });

@@ -77,4 +77,4 @@ function DatePickerRoot<ValueType = Dayjs, IsMultiple extends boolean = false>({
 }
 
 /** Ant calendar with shared form and responsive dismissal safeguards. */
-export const DatePicker: typeof AntDatePicker = Object.assign(DatePickerRoot, AntDatePicker);
+export const DatePicker: typeof AntDatePicker = /* @__PURE__ */ Object.assign(DatePickerRoot, AntDatePicker);

@@ -45,4 +45,4 @@ function ButtonRoot({ id, ref, ...props }: ButtonProps & RefAttributes<GetRef<ty
   return <AntButton {...props} id={buttonId} ref={ref} />;
 }
 
-export const Button: typeof AntButton = Object.assign(ButtonRoot, AntButton);
+export const Button: typeof AntButton = /* @__PURE__ */ Object.assign(ButtonRoot, AntButton);

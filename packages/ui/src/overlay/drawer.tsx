@@ -151,4 +151,4 @@ function DrawerRoot({
   );
 }
 
-export const Drawer: typeof DrawerRoot & Omit<typeof AntDrawer, never> = Object.assign(DrawerRoot, AntDrawer);
+export const Drawer: typeof DrawerRoot & Omit<typeof AntDrawer, never> = /* @__PURE__ */ Object.assign(DrawerRoot, AntDrawer);

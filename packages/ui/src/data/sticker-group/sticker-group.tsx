@@ -127,5 +127,5 @@ function StickerGroupRoot({
   );
 }
 
-export const StickerGroup = Object.assign(StickerGroupRoot, { Skeleton: StickerGroupSkeleton });
+export const StickerGroup = /* @__PURE__ */ Object.assign(StickerGroupRoot, { Skeleton: StickerGroupSkeleton });
 export type { StickerGroupSkeletonProps };

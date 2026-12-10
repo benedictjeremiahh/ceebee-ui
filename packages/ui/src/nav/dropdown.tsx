@@ -52,9 +52,8 @@ const DropdownRoot = forwardRef<HTMLElement, DropdownProps>(function DropdownRoo
   );
 });
 
-DropdownRoot.displayName = 'Dropdown';
-
-export const Dropdown = Object.assign(DropdownRoot, {
+export const Dropdown = /* @__PURE__ */ Object.assign(DropdownRoot, {
+  displayName: 'Dropdown',
   Button: AntDropdown.Button,
   _InternalPanelDoNotUseOrYouWillBeFired: AntDropdown._InternalPanelDoNotUseOrYouWillBeFired,
 });

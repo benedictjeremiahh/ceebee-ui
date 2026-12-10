@@ -32,5 +32,5 @@ function OrgChartRoot({ nodes, label, loadingLabel, getCountLabel = (count) => `
   </div>;
 }
 
-export const OrgChart = Object.assign(OrgChartRoot, { Skeleton: OrgChartSkeleton });
+export const OrgChart = /* @__PURE__ */ Object.assign(OrgChartRoot, { Skeleton: OrgChartSkeleton });
 export { OrgChartSkeleton };

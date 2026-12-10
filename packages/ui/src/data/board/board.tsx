@@ -548,5 +548,5 @@ function Card({
   );
 }
 
-export const Board = Object.assign(BoardRoot, { Skeleton: BoardSkeleton });
+export const Board = /* @__PURE__ */ Object.assign(BoardRoot, { Skeleton: BoardSkeleton });
 export type { BoardSkeletonProps };

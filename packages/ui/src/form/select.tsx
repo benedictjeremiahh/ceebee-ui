@@ -108,4 +108,4 @@ function SelectRoot<V = any, O extends BaseOptionType | DefaultOptionType = Defa
   );
 }
 
-export const Select: typeof SelectRoot & Omit<typeof AntSelect, never> = Object.assign(SelectRoot, AntSelect);
+export const Select: typeof SelectRoot & Omit<typeof AntSelect, never> = /* @__PURE__ */ Object.assign(SelectRoot, AntSelect);
